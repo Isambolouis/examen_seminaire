@@ -1,0 +1,80 @@
+Variable,Type,Décision,Justification
+MSSubClass,int,✅ RETENUE,r=-0.094
+MSZoning,cat,✅ RETENUE,ANOVA p=0.0000
+LotFrontage,float,✅ RETENUE,r=0.351
+LotArea,int,✅ RETENUE,r=0.385
+Street,cat,❌ EXCLUE,ANOVA non significatif
+Alley,cat,❌ EXCLUE,Missing>80%
+LotShape,cat,✅ RETENUE,ANOVA p=0.0000
+LandContour,cat,✅ RETENUE,ANOVA p=0.0000
+Utilities,cat,❌ EXCLUE,ANOVA non significatif
+LotConfig,cat,✅ RETENUE,ANOVA p=0.0003
+LandSlope,cat,❌ EXCLUE,ANOVA non significatif
+Neighborhood,cat,✅ RETENUE,ANOVA p=0.0000
+Condition1,cat,✅ RETENUE,ANOVA p=0.0000
+Condition2,cat,✅ RETENUE,ANOVA p=0.0218
+BldgType,cat,✅ RETENUE,ANOVA p=0.0000
+HouseStyle,cat,✅ RETENUE,ANOVA p=0.0000
+OverallQual,int,✅ RETENUE,r=0.794
+OverallCond,int,✅ RETENUE,r=-0.085
+YearBuilt,int,✅ RETENUE,r=0.551
+YearRemodAdd,int,✅ RETENUE,r=0.531
+RoofStyle,cat,✅ RETENUE,ANOVA p=0.0000
+RoofMatl,cat,❌ EXCLUE,ANOVA non significatif
+Exterior1st,cat,✅ RETENUE,ANOVA p=0.0000
+Exterior2nd,cat,✅ RETENUE,ANOVA p=0.0000
+MasVnrType,cat,✅ RETENUE,ANOVA p=0.0000
+MasVnrArea,float,✅ RETENUE,r=0.464
+ExterQual,cat,✅ RETENUE,ANOVA p=0.0000
+ExterCond,cat,✅ RETENUE,ANOVA p=0.0000
+Foundation,cat,✅ RETENUE,ANOVA p=0.0000
+BsmtQual,cat,✅ RETENUE,ANOVA p=0.0000
+BsmtCond,cat,✅ RETENUE,ANOVA p=0.0000
+BsmtExposure,cat,✅ RETENUE,ANOVA p=0.0000
+BsmtFinType1,cat,✅ RETENUE,ANOVA p=0.0000
+BsmtFinSF1,int,✅ RETENUE,r=0.359
+BsmtFinType2,cat,❌ EXCLUE,ANOVA non significatif
+BsmtFinSF2,int,❌ EXCLUE,|r|<0.05
+BsmtUnfSF,int,✅ RETENUE,r=0.233
+TotalBsmtSF,int,✅ RETENUE,r=0.634
+Heating,cat,✅ RETENUE,ANOVA p=0.0003
+HeatingQC,cat,✅ RETENUE,ANOVA p=0.0000
+CentralAir,cat,✅ RETENUE,ANOVA p=0.0000
+Electrical,cat,✅ RETENUE,ANOVA p=0.0000
+1stFlrSF,int,✅ RETENUE,r=0.609
+2ndFlrSF,int,✅ RETENUE,r=0.275
+LowQualFinSF,int,✅ RETENUE,r=-0.061
+GrLivArea,int,✅ RETENUE,r=0.707
+BsmtFullBath,int,✅ RETENUE,r=0.221
+BsmtHalfBath,int,❌ EXCLUE,|r|<0.05
+FullBath,int,✅ RETENUE,r=0.557
+HalfBath,int,✅ RETENUE,r=0.287
+BedroomAbvGr,int,✅ RETENUE,r=0.154
+KitchenAbvGr,int,✅ RETENUE,r=-0.151
+KitchenQual,cat,✅ RETENUE,ANOVA p=0.0000
+TotRmsAbvGrd,int,✅ RETENUE,r=0.515
+Functional,cat,✅ RETENUE,ANOVA p=0.0002
+Fireplaces,int,✅ RETENUE,r=0.461
+FireplaceQu,cat,✅ RETENUE,ANOVA p=0.0000
+GarageType,cat,✅ RETENUE,ANOVA p=0.0000
+GarageYrBlt,float,✅ RETENUE,r=0.500
+GarageFinish,cat,✅ RETENUE,ANOVA p=0.0000
+GarageCars,int,✅ RETENUE,r=0.656
+GarageArea,int,✅ RETENUE,r=0.638
+GarageQual,cat,✅ RETENUE,ANOVA p=0.0000
+GarageCond,cat,✅ RETENUE,ANOVA p=0.0000
+PavedDrive,cat,✅ RETENUE,ANOVA p=0.0000
+WoodDeckSF,int,✅ RETENUE,r=0.332
+OpenPorchSF,int,✅ RETENUE,r=0.331
+EnclosedPorch,int,✅ RETENUE,r=-0.164
+3SsnPorch,int,✅ RETENUE,r=0.064
+ScreenPorch,int,✅ RETENUE,r=0.093
+PoolArea,int,❌ EXCLUE,Multicolinearité
+PoolQC,cat,❌ EXCLUE,Missing>80%
+Fence,cat,❌ EXCLUE,Missing>80%
+MiscFeature,cat,❌ EXCLUE,Missing>80%
+MiscVal,int,❌ EXCLUE,|r|<0.05
+MoSold,int,❌ EXCLUE,|r|<0.05
+YrSold,int,❌ EXCLUE,|r|<0.05
+SaleType,cat,✅ RETENUE,ANOVA p=0.0000
+SaleCondition,cat,✅ RETENUE,ANOVA p=0.0000

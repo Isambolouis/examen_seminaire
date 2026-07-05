@@ -1,0 +1,170 @@
+{
+  "best": {
+    "name": "CatBoost 800",
+    "rmse": 20463.124530956047,
+    "mae": 12822.595721441712,
+    "r2": 0.9277708075463893,
+    "pipe": "Pipeline(steps=[('prep',\n                 ColumnTransformer(transformers=[('num',\n                                                  Pipeline(steps=[('imp',\n                                                                   SimpleImputer(strategy='median')),\n                                                                  ('power',\n                                                                   PowerTransformer())]),\n                                                  ['MSSubClass', 'LotFrontage',\n                                                   'LotArea', 'OverallQual',\n                                                   'OverallCond', 'YearBuilt',\n                                                   'YearRemodAdd', 'MasVnrArea',\n                                                   'BsmtFinSF1', 'BsmtUnfSF',\n                                                   'TotalBsmtSF', '1stFlrSF',\n                                                   '2ndFlrSF', 'LowQualFinSF',\n                                                   'GrLivArea', 'Bsmt...\n                                                   'MasVnrType', 'ExterQual',\n                                                   'ExterCond', 'Foundation',\n                                                   'BsmtQual', 'BsmtCond',\n                                                   'BsmtExposure',\n                                                   'BsmtFinType1', 'Heating',\n                                                   'HeatingQC', 'CentralAir',\n                                                   'Electrical', 'KitchenQual',\n                                                   'Functional', 'FireplaceQu',\n                                                   'GarageType', 'GarageFinish',\n                                                   'GarageQual', ...])])),\n                ('model',\n                 CatBoostRegressor(depth=6, iterations=400, l2_leaf_reg=3, learning_rate=0.05, loss_function='RMSE', random_state=42, verbose=0))])"
+  },
+  "all_results": [
+    {
+      "name": "Blend Top-3",
+      "rmse": 20017.994840058313,
+      "mae": 12641.683551490187,
+      "r2": 0.930879000283485
+    },
+    {
+      "name": "CatBoost 800",
+      "rmse": 20463.124530956047,
+      "mae": 12822.595721441712,
+      "r2": 0.9277708075463893
+    },
+    {
+      "name": "Stacking Ridge+XGB+RF",
+      "rmse": 20492.570128296116,
+      "mae": 13174.924457725916,
+      "r2": 0.927562788294413
+    },
+    {
+      "name": "ElasticNet",
+      "rmse": 20631.85713687017,
+      "mae": 13179.287125305322,
+      "r2": 0.9265747373472719
+    },
+    {
+      "name": "Lasso",
+      "rmse": 21001.63240093737,
+      "mae": 13379.413705705667,
+      "r2": 0.9239192176088445
+    },
+    {
+      "name": "XGBoost Optuna",
+      "rmse": 21252.56165391688,
+      "mae": 13512.139585568653,
+      "r2": 0.9220903175195618
+    },
+    {
+      "name": "K-Fold Avg XGB",
+      "rmse": 21896.56801076748,
+      "mae": 13721.65689545331,
+      "r2": 0.9172970567208726
+    },
+    {
+      "name": "XGBoost 800",
+      "rmse": 21613.680556763728,
+      "mae": 13860.963871378743,
+      "r2": 0.9194201746424167
+    },
+    {
+      "name": "Ridge",
+      "rmse": 21372.18487705534,
+      "mae": 13868.800497716777,
+      "r2": 0.9212107965988172
+    },
+    {
+      "name": "Residual Boosting",
+      "rmse": 22048.5838525739,
+      "mae": 14515.083617165194,
+      "r2": 0.9161447484388074
+    },
+    {
+      "name": "LightGBM 1000",
+      "rmse": 22951.15384938444,
+      "mae": 14795.27397015899,
+      "r2": 0.909138916097654
+    },
+    {
+      "name": "Random Forest 500",
+      "rmse": 25909.47727865965,
+      "mae": 16641.450289950448,
+      "r2": 0.8842059704457144
+    }
+  ],
+  "techniques": [
+    {
+      "technique": "Suppression doublons",
+      "description": "\u00c9liminer les observations identiques",
+      "resultat": "1168 obs."
+    },
+    {
+      "technique": "Outliers m\u00e9tier + Isolation Forest",
+      "description": "Suppression ventes aberrantes",
+      "resultat": "7 supprim\u00e9es"
+    },
+    {
+      "technique": "Winsorisation 1%-99%",
+      "description": "Plafonner les extr\u00eames num\u00e9riques",
+      "resultat": "343+ valeurs"
+    },
+    {
+      "technique": "Feature Engineering Kaggle",
+      "description": "30+ features d\u00e9riv\u00e9es (TotalSF, Age, interactions Qual\u00d7Surface, logs, polyn\u00f4mes)",
+      "resultat": "107 colonnes"
+    },
+    {
+      "technique": "Target Encoding (5-fold CV)",
+      "description": "Encoder quartiers/rev\u00eatements par prix moyen sans leakage",
+      "resultat": "3 variables TE_"
+    },
+    {
+      "technique": "S\u00e9lection features",
+      "description": "Filtres corr\u00e9lation |r|\u22650.03 + ANOVA p<0.05",
+      "resultat": "94 features retenues"
+    },
+    {
+      "technique": "Pr\u00e9traitement",
+      "description": "Imputation + Yeo-Johnson + One-Hot Encoding",
+      "resultat": ""
+    },
+    {
+      "technique": "R\u00e9gularisation L1/L2",
+      "description": "Ridge, Lasso, ElasticNet \u2014 r\u00e9duit overfitting et multicolin\u00e9arit\u00e9",
+      "resultat": "Meilleur MAE Ridge-family: $13,179"
+    },
+    {
+      "technique": "Random Forest optimis\u00e9",
+      "description": "500 arbres, max_depth=20, max_features=0.6",
+      "resultat": "MAE=$16,641"
+    },
+    {
+      "technique": "XGBoost profond",
+      "description": "800 arbres, lr=0.03, r\u00e9gularisation L1/L2",
+      "resultat": "MAE=$13,861"
+    },
+    {
+      "technique": "LightGBM",
+      "description": "1000 arbres, leaf-wise growth, tr\u00e8s rapide",
+      "resultat": "MAE=$14,795"
+    },
+    {
+      "technique": "CatBoost",
+      "description": "Gestion native des cat\u00e9gorielles, ordered boosting",
+      "resultat": "MAE=$12,823"
+    },
+    {
+      "technique": "Optuna (60 trials)",
+      "description": "Optimisation bay\u00e9sienne hyperparam\u00e8tres XGBoost \u2014 best MAE log=0.0810",
+      "resultat": "MAE=$13,512"
+    },
+    {
+      "technique": "Stacking (5-fold CV)",
+      "description": "Empile Ridge + XGBoost + RF, meta-learner Ridge",
+      "resultat": "MAE=$13,175"
+    },
+    {
+      "technique": "Blending pond\u00e9r\u00e9",
+      "description": "Moyenne 50/30/20 des 3 meilleurs: ['CatBoost 800', 'Stacking Ridge+XGB+RF', 'ElasticNet']",
+      "resultat": "MAE=$12,642"
+    },
+    {
+      "technique": "Residual Boosting",
+      "description": "Ridge pr\u00e9dit tendance + XGBoost corrige les r\u00e9sidus",
+      "resultat": "MAE=$14,515"
+    },
+    {
+      "technique": "K-Fold Averaging (5 folds)",
+      "description": "Moyenne de 5 mod\u00e8les XGBoost entra\u00een\u00e9s sur folds diff\u00e9rents",
+      "resultat": "MAE=$13,722"
+    }
+  ]
+}

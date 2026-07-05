@@ -1,0 +1,77 @@
+[
+  {
+    "technique": "Outliers",
+    "description": "ISO Forest + règle métier + winsorisation",
+    "resultat": "7 supprimées"
+  },
+  {
+    "technique": "Winsorisation",
+    "description": "Percentiles 1%-99%",
+    "resultat": "OK"
+  },
+  {
+    "technique": "Feature Engineering",
+    "description": "TotalSF, Age, interactions, logs, polynômes",
+    "resultat": "97 cols"
+  },
+  {
+    "technique": "Target Encoding 5-fold",
+    "description": "Quartiers encodés sans leakage",
+    "resultat": "3 vars TE_"
+  },
+  {
+    "technique": "Sélection variables",
+    "description": "|r|>=0.03 + ANOVA p<0.05",
+    "resultat": "85 features"
+  },
+  {
+    "technique": "Prétraitement",
+    "description": "Imputation + Yeo-Johnson + OneHot",
+    "resultat": ""
+  },
+  {
+    "technique": "Ridge",
+    "description": "Régularisation Ridge",
+    "resultat": "MAE=$14,001"
+  },
+  {
+    "technique": "ElasticNet",
+    "description": "Régularisation ElasticNet",
+    "resultat": "MAE=$13,190"
+  },
+  {
+    "technique": "Random Forest 300",
+    "description": "300 arbres depth=20",
+    "resultat": "MAE=$16,936"
+  },
+  {
+    "technique": "XGBoost 600",
+    "description": "600 arbres lr=0.03",
+    "resultat": "MAE=$14,146"
+  },
+  {
+    "technique": "LightGBM 500",
+    "description": "500 arbres leaf-wise",
+    "resultat": "MAE=$14,913"
+  },
+  {
+    "technique": "Stacking 5-fold",
+    "description": "Ridge+XGB+RF meta-Ridge",
+    "resultat": "MAE=$13,173"
+  },
+  {
+    "technique": "Residual Boosting",
+    "description": "Ridge+XGB résidus",
+    "resultat": "MAE=$14,250"
+  },
+  {
+    "technique": "Blending 50/30/20",
+    "description": "['Stacking', 'ElasticNet', 'Ridge']",
+    "resultat": "MAE=$13,018"
+  },
+  {
+    "technique": "K-Fold Averaging",
+    "description": "5 XGB moyennés",
+    "resultat": "MAE=$14,142"
+  }
+]

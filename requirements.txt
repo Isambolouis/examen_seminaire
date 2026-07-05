@@ -1,0 +1,17 @@
+kagglehub
+pandas
+numpy
+scipy
+scikit-learn
+xgboost
+matplotlib
+seaborn
+joblib
+flask
+jupyter
+nbformat
+lightgbm
+catboost
+python-docx
+optuna
+nbclient

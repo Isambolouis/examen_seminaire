@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Prices — Tableau de bord ML</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 50:'#eef2ff', 100:'#e0e7ff', 500:'#6366f1', 600:'#4f46e5', 700:'#4338ca', 900:'#312e81' },
+                        accent: { 400:'#34d399', 500:'#10b981', 600:'#059669' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%); }
+        .metric-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(99,102,241,0.15); }
+        .metric-card { transition: all 0.3s ease; }
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+        .animate-in { animation: fadeInUp 0.6s ease forwards; }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen font-sans text-white">
+
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold">House Prices Predictor</h1>
+                    <p class="text-xs text-indigo-300">Machine Learning Dashboard</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-6 text-sm text-indigo-200">
+                <a href="#metrics" class="hover:text-white transition">Métriques</a>
+                <a href="#charts" class="hover:text-white transition">Visualisations</a>
+                <a href="#predict" class="hover:text-white transition">Prédiction</a>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-accent-500/20 text-accent-400 text-xs font-medium">{{ model_name }}</span>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-16 px-6">
+        <div class="max-w-7xl mx-auto text-center animate-in">
+            <p class="text-brand-500 font-semibold text-sm uppercase tracking-widest mb-4">Projet Data Science — Régression</p>
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                Prédiction du prix<br>
+                <span class="bg-gradient-to-r from-indigo-400 to-emerald-400 bg-clip-text text-transparent">des maisons</span>
+            </h2>
+            <p class="text-indigo-300 text-lg max-w-2xl mx-auto">
+                Modèle entraîné sur le dataset Kaggle <em>House Prices</em> —
+                {{ n_features }} variables, évalué par RMSE, MAE et R².
+            </p>
+        </div>
+    </header>
+
+    <section id="metrics" class="px-6 pb-16">
+        <div class="max-w-7xl mx-auto">
+            <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span class="w-1 h-8 bg-brand-500 rounded-full"></span>
+                Performances du modèle
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="metric-card glass rounded-2xl p-6 animate-in" style="animation-delay:0.1s">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-indigo-300 text-sm font-medium">RMSE</span>
+                        <div class="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
+                        </div>
+                    </div>
+                    <p class="text-4xl font-extrabold text-white">${{ "{:,.0f}".format(metrics.best.rmse) }}</p>
+                    <p class="text-indigo-400 text-sm mt-2">Root Mean Squared Error</p>
+                </div>
+                <div class="metric-card glass rounded-2xl p-6 animate-in" style="animation-delay:0.2s">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-indigo-300 text-sm font-medium">MAE</span>
+                        <div class="w-10 h-10 rounded-lg bg-yellow-500/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                    </div>
+                    <p class="text-4xl font-extrabold text-white">${{ "{:,.0f}".format(metrics.best.mae) }}</p>
+                    <p class="text-indigo-400 text-sm mt-2">Mean Absolute Error</p>
+                </div>
+                <div class="metric-card glass rounded-2xl p-6 animate-in" style="animation-delay:0.3s">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-indigo-300 text-sm font-medium">R²</span>
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                    </div>
+                    <p class="text-4xl font-extrabold text-emerald-400">{{ "{:.3f}".format(metrics.best.r2) }}</p>
+                    <p class="text-indigo-400 text-sm mt-2">Coefficient de détermination</p>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-6 animate-in" style="animation-delay:0.4s">
+                <h4 class="text-lg font-semibold mb-4">Comparaison des modèles</h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-indigo-300 border-b border-white/10">
+                                <th class="text-left py-3 px-4">Modèle</th>
+                                <th class="text-right py-3 px-4">RMSE</th>
+                                <th class="text-right py-3 px-4">MAE</th>
+                                <th class="text-right py-3 px-4">R²</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for name, m in metrics.all_models.items() %}
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition {% if name == metrics.best_model %}bg-brand-600/10{% endif %}">
+                                <td class="py-3 px-4 font-medium">
+                                    {{ name }}
+                                    {% if name == metrics.best_model %}
+                                    <span class="ml-2 px-2 py-0.5 rounded-full bg-accent-500/20 text-accent-400 text-xs">Meilleur</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-right py-3 px-4">${{ "{:,.0f}".format(m.rmse) }}</td>
+                                <td class="text-right py-3 px-4">${{ "{:,.0f}".format(m.mae) }}</td>
+                                <td class="text-right py-3 px-4">{{ "{:.3f}".format(m.r2) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="charts" class="px-6 pb-16">
+        <div class="max-w-7xl mx-auto">
+            <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span class="w-1 h-8 bg-brand-500 rounded-full"></span>
+                Analyse exploratoire & résultats
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass rounded-2xl p-4 overflow-hidden">
+                    <p class="text-sm text-indigo-300 mb-3 px-2">Distribution du prix de vente</p>
+                    <img src="{{ url_for('static', filename='eda_price_distribution.png') }}" alt="Distribution prix" class="w-full rounded-xl">
+                </div>
+                <div class="glass rounded-2xl p-4 overflow-hidden">
+                    <p class="text-sm text-indigo-300 mb-3 px-2">Prix vs Surface habitable</p>
+                    <img src="{{ url_for('static', filename='eda_price_vs_living_area.png') }}" alt="Prix vs surface" class="w-full rounded-xl">
+                </div>
+                <div class="glass rounded-2xl p-4 overflow-hidden">
+                    <p class="text-sm text-indigo-300 mb-3 px-2">Prédictions vs Valeurs réelles</p>
+                    <img src="{{ url_for('static', filename='pred_vs_actual.png') }}" alt="Prédictions vs réel" class="w-full rounded-xl">
+                </div>
+                <div class="glass rounded-2xl p-4 overflow-hidden">
+                    <p class="text-sm text-indigo-300 mb-3 px-2">Importance des variables</p>
+                    <canvas id="importanceChart" height="280"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="predict" class="px-6 pb-24">
+        <div class="max-w-3xl mx-auto">
+            <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span class="w-1 h-8 bg-brand-500 rounded-full"></span>
+                Prédire un prix
+            </h3>
+            <div class="glass rounded-2xl p-8">
+                <p class="text-indigo-300 text-sm mb-6">Saisissez les caractéristiques principales de la maison :</p>
+                <form id="predictForm" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm text-indigo-200 mb-1">Surface habitable (GrLivArea)</label>
+                        <input type="number" name="GrLivArea" placeholder="1500" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-indigo-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-indigo-200 mb-1">Qualité globale (OverallQual)</label>
+                        <input type="number" name="OverallQual" placeholder="7" min="1" max="10" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-indigo-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-indigo-200 mb-1">Année de construction (YearBuilt)</label>
+                        <input type="number" name="YearBuilt" placeholder="2000" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-indigo-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-indigo-200 mb-1">Surface totale (TotalBsmtSF)</label>
+                        <input type="number" name="TotalBsmtSF" placeholder="1000" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-indigo-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-indigo-200 mb-1">Garage (GarageCars)</label>
+                        <input type="number" name="GarageCars" placeholder="2" min="0" max="4" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-indigo-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-indigo-200 mb-1">Superficie du terrain (LotArea)</label>
+                        <input type="number" name="LotArea" placeholder="8000" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-indigo-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full bg-gradient-to-r from-brand-600 to-indigo-500 hover:from-brand-700 hover:to-indigo-600 text-white font-semibold py-4 rounded-xl transition shadow-lg shadow-brand-600/30">
+                            Estimer le prix
+                        </button>
+                    </div>
+                </form>
+                <div id="result" class="hidden mt-8 text-center p-6 rounded-2xl bg-accent-500/10 border border-accent-500/30">
+                    <p class="text-indigo-300 text-sm mb-2">Prix estimé</p>
+                    <p id="priceValue" class="text-5xl font-extrabold text-emerald-400"></p>
+                </div>
+                <div id="error" class="hidden mt-4 text-center p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 py-8 text-center text-indigo-400 text-sm">
+        <p>Projet ML — Prédiction du prix des maisons | Dataset Kaggle House Prices</p>
+    </footer>
+
+    <script>
+        const fiData = {{ feature_importance | tojson }};
+        if (fiData.length > 0) {
+            new Chart(document.getElementById('importanceChart'), {
+                type: 'bar',
+                data: {
+                    labels: fiData.map(d => d.feature),
+                    datasets: [{
+                        label: 'Importance',
+                        data: fiData.map(d => d.importance),
+                        backgroundColor: 'rgba(99, 102, 241, 0.7)',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#a5b4fc' } },
+                        y: { grid: { display: false }, ticks: { color: '#c7d2fe', font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        document.getElementById('predictForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const data = {};
+            new FormData(form).forEach((v, k) => { if (v) data[k] = v; });
+
+            document.getElementById('result').classList.add('hidden');
+            document.getElementById('error').classList.add('hidden');
+
+            try {
+                const res = await fetch('/api/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const json = await res.json();
+                if (json.success) {
+                    document.getElementById('priceValue').textContent = '$' + json.price.toLocaleString('en-US');
+                    document.getElementById('result').classList.remove('hidden');
+                } else {
+                    document.getElementById('error').textContent = json.error || 'Erreur de prédiction';
+                    document.getElementById('error').classList.remove('hidden');
+                }
+            } catch (err) {
+                document.getElementById('error').textContent = 'Erreur réseau : ' + err.message;
+                document.getElementById('error').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

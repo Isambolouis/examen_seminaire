@@ -1,0 +1,82 @@
+[
+  {
+    "feature": "BsmtFinType2_Unf",
+    "importance": 31.2157
+  },
+  {
+    "feature": "BsmtFinSF2",
+    "importance": 11.5827
+  },
+  {
+    "feature": "BsmtFinType2_LwQ",
+    "importance": 6.2702
+  },
+  {
+    "feature": "BsmtFinType2_BLQ",
+    "importance": 6.2552
+  },
+  {
+    "feature": "BsmtFinType2_ALQ",
+    "importance": 6.2512
+  },
+  {
+    "feature": "BsmtFinType2_Rec",
+    "importance": 6.2495
+  },
+  {
+    "feature": "BsmtFinType2_GLQ",
+    "importance": 6.1896
+  },
+  {
+    "feature": "RoofMatl_ClyTile",
+    "importance": 1.7145
+  },
+  {
+    "feature": "Condition2_PosN",
+    "importance": 0.6323
+  },
+  {
+    "feature": "GarageQual_Ex",
+    "importance": 0.4768
+  },
+  {
+    "feature": "Condition2_Feedr",
+    "importance": 0.4176
+  },
+  {
+    "feature": "GarageCond_Ex",
+    "importance": 0.4148
+  },
+  {
+    "feature": "RoofMatl_WdShake",
+    "importance": 0.3337
+  },
+  {
+    "feature": "Functional_Sev",
+    "importance": 0.3201
+  },
+  {
+    "feature": "RoofMatl_Tar&Grv",
+    "importance": 0.3119
+  },
+  {
+    "feature": "RoofMatl_CompShg",
+    "importance": 0.2963
+  },
+  {
+    "feature": "MSZoning_'C (all)'",
+    "importance": 0.2936
+  },
+  {
+    "feature": "RoofMatl_Roll",
+    "importance": 0.289
+  },
+  {
+    "feature": "RoofMatl_Metal",
+    "importance": 0.265
+  },
+  {
+    "feature": "Heating_Grav",
+    "importance": 0.2379
+  }
+]
